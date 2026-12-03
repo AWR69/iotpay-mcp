@@ -1,6 +1,7 @@
 # iotpay.eu — Deterministic EU Compliance Oracles (MCP, REST & Workflow Plugins)
 
 [![Website](https://img.shields.io/badge/Live_Playground-iotpay.eu-10b981)](https://iotpay.eu)
+[![Glama MCP Directory](https://img.shields.io/badge/Glama-MCP_Directory-10b981)](https://glama.ai/mcp/servers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26-0ea5e9)](https://iotpay.eu/.well-known/mcp-manifests.json)
 
@@ -58,3 +59,11 @@ uvx iotpay-mcp --niche dora-ict-oracle
 2. **GitHub Action: EU Compliance & GDPR PII Gate** (`integrations/github-action/action.yml`): Scans pull requests for leaked IBAN/Tax-ID/HRB PII or validates XML invoice fixtures and DORA vendor LEIs in CI.
 3. **n8n Community Node & Workflow Template** (`integrations/n8n-node-iotpay/`): Ready-to-use n8n node + supplier onboarding workflow (`EU Sanctions + DORA LEI`).
 4. **Embeddable § 14a EnWG Grid-Fee Calculator** (`integrations/enwg14a-widget/enwg14a-widget.js`): Zero-ads `<iotpay-enwg14a-widget>` web component (`https://iotpay.eu/widgets/enwg14a.js`).
+
+---
+
+## Glama MCP Directory & Online Testing
+
+Discover and inspect our MCP connectors on the [Glama MCP Server Directory](https://glama.ai/mcp/servers):
+- Browse all available tools, input schemas, and uptime metrics.
+- Test endpoints directly online via [MCP Inspector](https://glama.ai/mcp/inspector) or on [iotpay.eu/playground](https://iotpay.eu/playground).
