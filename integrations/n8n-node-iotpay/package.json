@@ -1,0 +1,28 @@
+{
+  "name": "n8n-nodes-iotpay-eu",
+  "version": "0.9.5",
+  "description": "n8n community node for iotpay.eu EU Compliance Oracles (EN 16931 XRechnung, EU Sanctions, GDPR PII Shield, EUDAMED UDI, DORA LEI, EnWG 14a). Free Pre-GmbH Preview.",
+  "keywords": [
+    "n8n-community-node-package",
+    "en16931",
+    "xrechnung",
+    "sanctions",
+    "gdpr",
+    "dora",
+    "eudamed",
+    "iotpay"
+  ],
+  "license": "MIT",
+  "homepage": "https://iotpay.eu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AWR69/iotpay-mcp.git"
+  },
+  "main": "dist/nodes/IotpayCompliance/IotpayCompliance.node.js",
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/IotpayCompliance/IotpayCompliance.node.js"
+    ]
+  }
+}

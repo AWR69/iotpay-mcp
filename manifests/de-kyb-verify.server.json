@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "eu.iotpay/de-kyb-verify",
+  "title": "EU VIES, GLEIF LEI & German Insolvency KYB Triangulation Oracle",
+  "description": "Deterministic KYB check: EU VIES VAT, GLEIF LEI & German insolvency with Ed25519 VCs.",
+  "version": "0.9.0",
+  "websiteUrl": "https://iotpay.eu",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://iotpay.eu/mcp/de-kyb-verify"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "iotpay.eu Validation Oracle (Wave 2 Reserved - Pre-GmbH Gate)",
+      "lifecycle_stage": "reserved-wave2-post-gmbh",
+      "accepts_traffic": false,
+      "documentation": "https://iotpay.eu/.well-known/agent.json",
+      "keywords": [
+        "kyb",
+        "vies",
+        "vat-validation",
+        "gleif",
+        "lei",
+        "insolvenzregister",
+        "verifiable-credentials"
+      ]
+    }
+  },
+  "repository": {
+    "url": "https://github.com/AWR69/iotpay-mcp",
+    "source": "github"
+  }
+}

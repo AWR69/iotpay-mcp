@@ -1,0 +1,36 @@
+{
+  "name": "iotpay.eu Supplier Onboarding & Invoice Check (Zero-PII)",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://iotpay.eu/v1/sanctions/screen",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"entity_name\": $json.company_name, \"country_code\": $json.country || \"DE\" } }}"
+      },
+      "name": "EU Sanctions Screen (iotpay.eu)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [260, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://iotpay.eu/v1/dora/validate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"provider_lei\": $json.lei, \"provider_name\": $json.company_name, \"ict_service_code\": \"S17\" } }}"
+      },
+      "name": "DORA ICT LEI Check (iotpay.eu)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [520, 200]
+    }
+  ],
+  "connections": {
+    "EU Sanctions Screen (iotpay.eu)": {
+      "main": [[{ "node": "DORA ICT LEI Check (iotpay.eu)", "type": "main", "index": 0 }]]
+    }
+  }
+}

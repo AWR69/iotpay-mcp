@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iotpay-mcp"
+version = "0.9.5"
+description = "Zero-retention EU Compliance MCP stdio-to-HTTP bridge for iotpay.eu (EN 16931, Sanctions, GDPR PII, EUDAMED, DORA, EnWG 14a). Free Technical Preview."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["mcp", "en16931", "xrechnung", "sanctions", "gdpr", "dora", "eudamed", "iotpay"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://iotpay.eu"
+Repository = "https://github.com/AWR69/iotpay-mcp"
+
+[project.scripts]
+iotpay-mcp = "iotpay_mcp.cli:main"

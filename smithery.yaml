@@ -1,0 +1,20 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      niche:
+        type: string
+        default: en16931
+        enum:
+          - en16931
+          - sanctions-kyb
+          - privacy-pii-shield
+          - de-grid-oracle
+          - eudamed-udi-verify
+          - dora-ict-oracle
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'iotpay-mcp', '--niche', config.niche || 'en16931']
+    })

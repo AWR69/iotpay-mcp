@@ -1,0 +1,30 @@
+{
+  "name": "iotpay-mcp",
+  "version": "0.9.5",
+  "description": "Zero-retention EU Compliance MCP stdio-to-HTTP bridge for iotpay.eu (EN 16931 / XRechnung, EU Sanctions, GDPR PII Shield, EUDAMED, DORA, EnWG 14a). Free Pre-GmbH Technical Preview (§ 521 BGB).",
+  "type": "module",
+  "bin": {
+    "iotpay-mcp": "./bin/iotpay-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "en16931",
+    "xrechnung",
+    "sanctions",
+    "kyb",
+    "gdpr",
+    "dora",
+    "eudamed",
+    "iotpay"
+  ],
+  "homepage": "https://iotpay.eu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AWR69/iotpay-mcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

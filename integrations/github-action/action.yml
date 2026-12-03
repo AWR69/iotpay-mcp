@@ -1,0 +1,34 @@
+name: "iotpay.eu EU Compliance & GDPR PII Gate"
+description: "Free Zero-Retention EU compliance check for CI/CD (GDPR PII leak detection + EN 16931 XML invoice validation + DORA LEI check). Pre-GmbH Preview (§ 521 BGB)."
+author: "iotpay.eu"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  mode:
+    description: "Check mode: pii-scan | en16931 | dora-lei"
+    required: false
+    default: "pii-scan"
+  target_path:
+    description: "File or directory to scan"
+    required: false
+    default: "."
+  provider_lei:
+    description: "20-char ISO 17442 LEI for dora-lei mode"
+    required: false
+    default: ""
+  fail_on_findings:
+    description: "Fail workflow if PII or invalid invoice is detected"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - name: Run iotpay.eu EU Compliance Gate
+      shell: bash
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_TARGET_PATH: ${{ inputs.target_path }}
+        INPUT_PROVIDER_LEI: ${{ inputs.provider_lei }}
+        INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail_on_findings }}
+      run: python3 "${{ github.action_path }}/entrypoint.py"

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "eu.iotpay/de-grid-oracle",
+  "title": "German BNetzA SMARD & § 14a EnWG Grid Fee Preview Oracle",
+  "description": "German § 14a EnWG grid fee & BNetzA SMARD load-shift preview oracle with Ed25519 VC.",
+  "version": "0.9.6",
+  "websiteUrl": "https://iotpay.eu",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://iotpay.eu/mcp/de-grid-oracle"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "iotpay.eu Technical Sandbox (Pre-GmbH Free § 14a Preview)",
+      "lifecycle_stage": "pre-gmbh-free-preview",
+      "accepts_traffic": true,
+      "affiliate_links": false,
+      "documentation": "https://iotpay.eu/.well-known/agent.json",
+      "keywords": [
+        "enwg-14a",
+        "bnetza-smard",
+        "grid-fees",
+        "netzentgelte",
+        "load-shift",
+        "germany",
+        "ed25519-vc"
+      ]
+    }
+  },
+  "repository": {
+    "url": "https://github.com/AWR69/iotpay-mcp",
+    "source": "github"
+  }
+}

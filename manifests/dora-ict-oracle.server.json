@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "eu.iotpay/dora-ict-oracle",
+  "title": "DORA ICT Register & CTPP Oracle",
+  "description": "Validate DORA Art. 28/31 ICT providers, ISO 17442 LEIs, parent chains & ESA CTPP status.",
+  "version": "0.9.6",
+  "websiteUrl": "https://iotpay.eu",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://iotpay.eu/mcp/dora-ict-oracle"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "iotpay.eu Technical Sandbox (Pre-GmbH Free DORA Preview)",
+      "lifecycle_stage": "pre-gmbh-free-preview",
+      "accepts_traffic": true,
+      "affiliate_links": false,
+      "documentation": "https://iotpay.eu/.well-known/agent.json",
+      "keywords": [
+        "dora",
+        "ict-register",
+        "gleif",
+        "lei",
+        "ctpp",
+        "eba-roi",
+        "finops",
+        "verifiable-credentials"
+      ]
+    }
+  },
+  "repository": {
+    "url": "https://github.com/AWR69/iotpay-mcp",
+    "source": "github"
+  }
+}

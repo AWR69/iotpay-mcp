@@ -1,0 +1,447 @@
+{
+  "organization": "iotpay.eu",
+  "did": "did:web:iotpay.eu",
+  "version": "0.9.0-wave1-sandbox",
+  "description": "iotpay.eu Deterministic B2B Validation & Compliance Oracle (Wave 1 Active: EN 16931 E-Invoice Audit, EU Sanctions/KYB Screening, GDPR PII Redaction Shield. Wave 2 Reserved Canonical Namespaces: EU VIES/GLEIF/Insolvency KYB, TARIC/CBAM Carbon Border, BNetzA SMARD/\u00a714a EnWG Grid Fee).",
+  "capabilities": {
+    "streaming": false,
+    "verifiableCredentials": true,
+    "zeroDataRetention": true,
+    "x402PaymentProtocol": true
+  },
+  "services": [
+    {
+      "name": "EU EN-16931 & XRechnung Deterministic Validator",
+      "namespace": "eu.iotpay/en16931-validator",
+      "wave": "wave-1-active",
+      "acceptsTraffic": true,
+      "version": "0.9.0-sandbox",
+      "description": "Official KoSIT-backed deterministic validation oracle for European B2B e-invoices (EN 16931, XRechnung 3.0.2, ZUGFeRD). Issues signed Ed25519 Verifiable Credentials.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "x402-per-call",
+        "status": "sandbox-free-trial",
+        "standardFee": "0.03",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp",
+        "a2aRest": "https://iotpay.eu/v1/validate",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "EU Financial Sanctions (FSF) & KYB Clearance Oracle",
+      "namespace": "eu.iotpay/sanctions-kyb",
+      "wave": "wave-1-active",
+      "acceptsTraffic": true,
+      "version": "0.9.0-sandbox",
+      "description": "Real-time deterministic sanctions, embargo, and PEP screening against consolidated EU Financial Sanctions Files (FSF), UN lists, and OpenSanctions. Issues Ed25519 Non-Hit VCs.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "x402-per-call",
+        "status": "sandbox-free-trial",
+        "standardFee": "0.02",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/sanctions-kyb",
+        "a2aRest": "https://iotpay.eu/v1/sanctions/screen",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "GDPR PII Shield & EU AI Act Anonymization Gate",
+      "namespace": "eu.iotpay/privacy-pii-shield",
+      "wave": "wave-1-active",
+      "acceptsTraffic": true,
+      "version": "0.9.0-sandbox",
+      "description": "Deterministic in-memory GDPR PII redaction pipeline for DACH/EU prompts and documents (IBAN, Steuer-ID, USt-IdNr., HRB, emails, phone numbers) issuing signed Ed25519 anonymization VCs.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "x402-per-call",
+        "status": "sandbox-free-trial",
+        "standardFee": "0.008",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/privacy-pii-shield",
+        "a2aRest": "https://iotpay.eu/v1/privacy/redact",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "EU VIES, GLEIF LEI & German Insolvency KYB Triangulation Oracle",
+      "namespace": "eu.iotpay/de-kyb-verify",
+      "wave": "wave-2-reserved",
+      "status": "reserved-pre-incorporation",
+      "acceptsTraffic": false,
+      "activationGate": "Meilenstein 2 (Post-GmbH Incorporation)",
+      "version": "0.9.0-reserved",
+      "description": "Triangulates European corporate existence and solvency across EU VIES VAT registry, GLEIF Level-1/Level-2 LEI Golden Copy, and German Insolvency Announcements (Justizbekanntmachungen). Reserved canonical namespace; operational traffic activates post-GmbH formation.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "x402-per-call",
+        "status": "reserved-wave2-post-gmbh",
+        "standardFee": "0.04",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vat_id": {
+            "type": "string",
+            "description": "EU VAT Identification Number (USt-IdNr., e.g. DE123456789) for live EU VIES verification."
+          },
+          "lei_code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{20}$",
+            "description": "Optional 20-character ISO 17442 GLEIF Legal Entity Identifier (LEI)."
+          },
+          "company_name": {
+            "type": "string",
+            "description": "Registered legal entity name (Firma laut Handelsregister)."
+          },
+          "register_number": {
+            "type": "string",
+            "description": "Optional German commercial register number (e.g. HRB 123456 B) for insolvency triangulation."
+          },
+          "country_code": {
+            "type": "string",
+            "default": "DE",
+            "description": "ISO 3166-1 alpha-2 member state code."
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Maximum x402 fee in EUR explicitly accepted by caller agent (planned list price 0.04 EUR)."
+          }
+        },
+        "required": [
+          "vat_id",
+          "company_name"
+        ]
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/de-kyb-verify",
+        "a2aRest": "https://iotpay.eu/v1/kyb/verify",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "EU TARIC Customs Tariff & CBAM Carbon Border Adjustment Oracle",
+      "namespace": "eu.iotpay/customs-cbam",
+      "wave": "wave-2-reserved",
+      "status": "reserved-pre-incorporation",
+      "acceptsTraffic": false,
+      "activationGate": "Meilenstein 2 (Post-GmbH Incorporation)",
+      "version": "0.9.0-reserved",
+      "description": "Calculates deterministic EU TARIC third-country customs duties and Regulation (EU) 2023/956 CBAM embedded carbon certificates using official EU JRC default emission factors. Reserved canonical namespace; operational traffic activates post-GmbH formation.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "x402-per-call",
+        "status": "reserved-wave2-post-gmbh",
+        "standardFee": "0.05",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cn_taric_code": {
+            "type": "string",
+            "pattern": "^[0-9]{8,10}$",
+            "description": "8-to-10 digit EU Combined Nomenclature (CN) / TARIC commodity code (e.g. 7208100000 for flat-rolled iron/steel)."
+          },
+          "origin_country_iso2": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country of origin outside the EU customs union (e.g. TR, CN, IN, US)."
+          },
+          "net_mass_kg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Net shipment mass of imported goods in kilograms."
+          },
+          "direct_emissions_tco2_per_tonne": {
+            "type": "number",
+            "description": "Optional verified installation direct emissions in tCO2e/t (falls back to official EU JRC CBAM default factors if omitted)."
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Maximum x402 fee in EUR explicitly accepted by caller agent (planned list price 0.05 EUR)."
+          }
+        },
+        "required": [
+          "cn_taric_code",
+          "origin_country_iso2",
+          "net_mass_kg"
+        ]
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/customs-cbam",
+        "a2aRest": "https://iotpay.eu/v1/customs/cbam",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "German BNetzA SMARD & \u00a7 14a EnWG Grid Fee Preview Oracle",
+      "namespace": "eu.iotpay/de-grid-oracle",
+      "wave": "wave-2-preview",
+      "status": "pre-gmbh-free-preview",
+      "acceptsTraffic": true,
+      "affiliateLinksIncluded": false,
+      "activationGate": "Pre-GmbH \u00a7 521 BGB Free Preview (Monetization & Affiliates Post-GmbH)",
+      "version": "0.9.1-sandbox",
+      "description": "Provides non-binding \u00a7 14a EnWG Module 1-3 grid-fee calculations and Bundesnetzagentur SMARD day-ahead load-shift simulations as a free zero-retention technical preview (no affiliate links).",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "free-technical-preview",
+        "status": "pre-gmbh-shadow-pass",
+        "standardFee": "0.00",
+        "plannedPostGmbhFee": "0.005",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country_code": {
+            "type": "string",
+            "enum": [
+              "DE",
+              "AT",
+              "NL"
+            ],
+            "default": "DE",
+            "description": "ISO country code (DE for \u00a7 14a EnWG VNB resolution; AT/NL return DE-LU benchmark)."
+          },
+          "postal_code": {
+            "type": "string",
+            "description": "Postal code for German VNB / \u00a7 14a grid-fee resolution (e.g. '45127')."
+          },
+          "annual_consumption_kwh": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Total annual electricity consumption in kWh."
+          },
+          "assets": {
+            "type": "object",
+            "properties": {
+              "has_ev": {
+                "type": "boolean",
+                "default": false
+              },
+              "ev_annual_km": {
+                "type": "number",
+                "default": 0
+              },
+              "has_heat_pump": {
+                "type": "boolean",
+                "default": false
+              },
+              "has_pv_or_battery": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          "controllable_device_enwg14a": {
+            "type": "boolean",
+            "description": "Whether a \u00a7 14a EnWG controllable device (> 4.2 kW) is installed."
+          },
+          "tso_control_area": {
+            "type": "string",
+            "enum": [
+              "50hertz",
+              "amprion",
+              "tennet",
+              "transnetbw",
+              "DE-LU"
+            ],
+            "default": "DE-LU",
+            "description": "German transmission system operator (\u00dcNB) control area or bidding zone DE-LU."
+          },
+          "grid_module_14a": {
+            "type": "string",
+            "enum": [
+              "module_1_flat",
+              "module_2_percentage",
+              "module_3_time_variable"
+            ],
+            "default": "module_3_time_variable",
+            "description": "\u00a7 14a EnWG grid fee tariff module."
+          },
+          "load_kw": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Flexible electrical load in kilowatts (kW) for industrial dispatch mode."
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Ignored in Pre-GmbH free preview (0.00 EUR); planned post-GmbH fee 0.005 EUR."
+          }
+        }
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/de-grid-oracle",
+        "a2aRest": "https://iotpay.eu/v1/grid/quote",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "EUDAMED MDR/IVDR Device & UDI Oracle",
+      "namespace": "eu.iotpay/eudamed-udi-verify",
+      "wave": "wave-2-preview",
+      "status": "pre-gmbh-free-preview",
+      "acceptsTraffic": true,
+      "affiliateLinksIncluded": false,
+      "activationGate": "Pre-GmbH \u00a7 521 BGB Free Preview (GF Approved via Aria)",
+      "version": "0.9.1-sandbox",
+      "description": "Deterministic verification of EU medical device UDI-DI (GS1 Modulo-10 / Basic UDI-DI Modulo-97), Actor SRN format, EMDN nomenclature, and MDR/IVDR risk class compliance with signed Ed25519 VCs.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "free-technical-preview",
+        "status": "pre-gmbh-shadow-pass",
+        "standardFee": "0.00",
+        "plannedPostGmbhFee": "0.04",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "udi_di": {
+            "type": "string",
+            "description": "GS1 GTIN-14, HIBC or ICCBBA UDI-DI / Basic UDI-DI device identifier."
+          },
+          "actor_srn": {
+            "type": "string",
+            "description": "Optional EUDAMED Actor Single Registration Number (e.g. 'DE-MF-000012345')."
+          },
+          "emdn_code": {
+            "type": "string",
+            "description": "Optional European Medical Device Nomenclature code (e.g. 'Z120302')."
+          },
+          "regulation": {
+            "type": "string",
+            "enum": ["MDR", "IVDR"],
+            "default": "MDR"
+          },
+          "risk_class": {
+            "type": "string",
+            "enum": ["I", "IIa", "IIb", "III", "A", "B", "C", "D"],
+            "default": "IIa"
+          },
+          "notified_body_code": {
+            "type": "string",
+            "description": "Optional 4-digit Notified Body number (e.g. '0123' for T\u00dcV S\u00dcD)."
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Ignored in Pre-GmbH free preview (0.00 EUR); planned post-GmbH fee 0.04 EUR."
+          }
+        },
+        "required": ["udi_di"]
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/eudamed-udi-verify",
+        "a2aRest": "https://iotpay.eu/v1/eudamed/verify",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    },
+    {
+      "name": "DORA ICT Register & CTPP Oracle",
+      "namespace": "eu.iotpay/dora-ict-oracle",
+      "wave": "wave-2-preview",
+      "status": "pre-gmbh-free-preview",
+      "acceptsTraffic": true,
+      "affiliateLinksIncluded": false,
+      "activationGate": "Pre-GmbH \u00a7 521 BGB Free Preview (GF Approved via Aria)",
+      "version": "0.9.1-sandbox",
+      "description": "Deterministic validation of DORA Art. 28/31 Register of Information (RoI) ICT providers: ISO 17442 LEI Mod 97-10 check digit, EUID syntax, EBA service taxonomy, and ESA CTPP concentration screening.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true
+      },
+      "pricing": {
+        "model": "free-technical-preview",
+        "status": "pre-gmbh-shadow-pass",
+        "standardFee": "0.00",
+        "plannedPostGmbhFee": "0.03",
+        "currency": "EUR",
+        "testnetNetwork": "base-sepolia"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_lei": {
+            "type": "string",
+            "description": "20-character ISO 17442 Legal Entity Identifier (LEI) of the ICT third-party provider."
+          },
+          "provider_name": {
+            "type": "string",
+            "description": "Legal name of the ICT third-party service provider."
+          },
+          "euid": {
+            "type": "string",
+            "description": "Optional European Unique Identifier (e.g. 'DEHRB12345.B') per DORA ITS (EU) 2024/2956."
+          },
+          "ict_service_code": {
+            "type": "string",
+            "default": "S01"
+          },
+          "supports_critical_function": {
+            "type": "boolean",
+            "default": true
+          },
+          "country_code": {
+            "type": "string",
+            "default": "DE"
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Ignored in Pre-GmbH free preview (0.00 EUR); planned post-GmbH fee 0.03 EUR."
+          }
+        },
+        "required": ["provider_lei"]
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/dora-ict-oracle",
+        "a2aRest": "https://iotpay.eu/v1/dora/validate",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
+    }
+  ]
+}
