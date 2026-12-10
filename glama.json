@@ -1,8 +1,6 @@
 {
-  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "AWR69"
-  ],
-  "url": "https://iotpay.eu",
-  "license": "MIT"
+  ]
 }

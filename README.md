@@ -1,69 +1,77 @@
-# iotpay.eu — Deterministic EU Compliance Oracles (MCP, REST & Workflow Plugins)
+# iotpay-mcp — EU Regulatory Compliance MCP Server (Open-Core)
 
-[![Website](https://img.shields.io/badge/Live_Playground-iotpay.eu-10b981)](https://iotpay.eu)
-[![Glama MCP Directory](https://img.shields.io/badge/Glama-MCP_Directory-10b981)](https://glama.ai/mcp/servers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26-0ea5e9)](https://iotpay.eu/.well-known/mcp-manifests.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Zero-Hallucination European Compliance & Validation Oracles** for AI agents, CI/CD pipelines, DMS/ERP systems, and automation workflows.
-Every check runs deterministically in **volatile EU RAM (Zero-PII retention)** and returns a **cryptographically signed Ed25519 W3C Verifiable Credential** (`did:web:iotpay.eu`).
-
-> **Legal Notice (Pre-GmbH Open-Source & Technical Preview, § 521 BGB):**
-> Free of charge (0.00 EUR) non-binding technical format & registry verification without warranty. No legal, tax, or MDR conformity advice.
+A **self-contained, MIT-licensed Python MCP server** (`src/iotpay_mcp_server/`) providing live, read-only, zero-PII European B2B regulatory compliance checks over **stdio** (local Python or Docker) — with **no API keys required**.
 
 ---
 
-## 6 Active Oracles (`https://iotpay.eu`)
+## Included Open-Core MCP Tools
 
-| Oracle Namespace | Standard / Trigger | MCP Streamable-HTTP | REST Endpoint |
-| :--- | :--- | :--- | :--- |
-| `eu.iotpay/en16931-validator` | EN 16931 / XRechnung 3.0.2 / ZUGFeRD | `https://iotpay.eu/mcp` | `POST /v1/validate` |
-| `eu.iotpay/sanctions-kyb` | EU Financial Sanctions (FSF) & UN Lists | `https://iotpay.eu/mcp/sanctions-kyb` | `POST /v1/sanctions/screen` |
-| `eu.iotpay/privacy-pii-shield` | GDPR PII Redaction (IBAN, Tax-ID, HRB) | `https://iotpay.eu/mcp/privacy-pii-shield` | `POST /v1/privacy/redact` |
-| `eu.iotpay/eudamed-udi-verify` | EU MDR/IVDR UDI-DI, Actor SRN & EMDN | `https://iotpay.eu/mcp/eudamed-udi-verify` | `POST /v1/eudamed/verify` |
-| `eu.iotpay/dora-ict-oracle` | DORA Art. 28/31 LEI (Mod 97-10) & CTPP | `https://iotpay.eu/mcp/dora-ict-oracle` | `POST /v1/dora/validate` |
-| `eu.iotpay/de-grid-oracle` | German § 14a EnWG & BNetzA SMARD | `https://iotpay.eu/mcp/de-grid-oracle` | `POST /v1/grid/quote` |
+### 1. `validate_dora_ict_provider`
+Validates ICT third-party service providers for **EU DORA (Regulation (EU) 2022/2554 Art. 28/31)** Register of Information (RoI) compliance:
+- Deterministic **ISO 17442 LEI Modulo 97-10** check digit validation
+- Live **GLEIF Global LEI Index** lookup (`api.gleif.org`, CC0 1.0 Open Data, 1h in-memory TTL cache):
+  - Level-1 entity verification (`ACTIVE` + `ISSUED` status, conformity flag, next renewal date, jurisdiction)
+  - Level-2 parent ownership chain (`direct-parent` & `ultimate-parent`, reporting exceptions)
+- Non-EU/EEA ultimate parent risk flag & ESA Critical ICT Third-Party Provider (CTPP) concentration watchlist screening across subsidiary + parent names
+- European Unique Identifier (EUID) syntax check & EBA ITS (EU) 2024/2956 Annex III ICT service taxonomy (`S01`–`S19`)
+- Graceful offline Mod-97 fallback if GLEIF is unreachable
 
-Try any oracle interactively in your browser: **[https://iotpay.eu/playground](https://iotpay.eu/playground)**
+### 2. `verify_eudamed_udi_device`
+Verifies medical device & manufacturer identifiers for **EU MDR (2017/745)** and **IVDR (2017/746)**:
+- Deterministic **GS1 GTIN-8/12/13/14 Modulo-10** check digit, HIBC, ICCBBA, and Basic UDI-DI syntax verification
+- Live **EU Commission DG SANTE EUDAMED Public Actors Data Lake API** lookup (`api.datalake.sante.service.ec.europa.eu/eudamed/actors`, `api-version=v1.0`, 1h in-memory TTL cache) for Actor SRN (`DE-MF-...`, etc.)
+- **Strict Zero-PII**: strips all personal PRRC/contact fields (`PRRC_FIRST_NAME`, `PRRC_FAMILY_NAME`, `ACT_EMAIL`, `ACT_TELEPHONE`) before returning or caching
+- EMDN nomenclature category mapping & 4-digit Notified Body code verification
+- Graceful offline syntax fallback if the EU API is unreachable
 
 ---
 
-## Quick Start (Claude Desktop, Cursor, Windsurf, CLI)
+## Quick Start (Local Stdio / Docker)
 
-### Option 1: Direct Streamable HTTP (`mcp.json` / `claude_desktop_config.json`)
+### Run with Docker (recommended)
+```bash
+docker build -t iotpay-mcp .
+docker run -i --rm iotpay-mcp
+```
+
+### Run locally with Python
+```bash
+pip install .
+iotpay-mcp-server
+```
+
+### Claude Desktop / Cursor MCP Configuration
 ```json
 {
   "mcpServers": {
-    "iotpay-en16931": { "type": "http", "url": "https://iotpay.eu/mcp" },
-    "iotpay-sanctions": { "type": "http", "url": "https://iotpay.eu/mcp/sanctions-kyb" },
-    "iotpay-eudamed": { "type": "http", "url": "https://iotpay.eu/mcp/eudamed-udi-verify" },
-    "iotpay-dora": { "type": "http", "url": "https://iotpay.eu/mcp/dora-ict-oracle" }
+    "iotpay-compliance": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "iotpay-mcp"]
+    }
   }
 }
 ```
 
-### Option 2: Zero-Dependency Stdio Bridge (`packages/iotpay-mcp-npm` & `packages/iotpay-mcp-py`)
-```bash
-# Node.js (>= 18)
-npx -y iotpay-mcp --niche sanctions-kyb
-
-# Python (>= 3.10)
-uvx iotpay-mcp --niche dora-ict-oracle
-```
+### Environment Variables (All Optional)
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `GLEIF_LIVE_LOOKUP_ENABLED` | `true` | Set to `false` for deterministic offline Mod-97 mode |
+| `EUDAMED_LIVE_LOOKUP_ENABLED` | `true` | Set to `false` for deterministic offline syntax mode |
 
 ---
 
-## Workflow Integrations Included in This Repo
+## Hosted EU Cloud Edition (`iotpay.eu`)
 
-1. **Paperless-ngx E-Invoice Post-Consume Hook** (`integrations/paperless-ngx/post_consume_en16931.py`): Automatically extracts XML from XRechnung/ZUGFeRD invoices, checks EN 16931 compliance, and appends the Ed25519 proof hash as a document note.
-2. **GitHub Action: EU Compliance & GDPR PII Gate** (`integrations/github-action/action.yml`): Scans pull requests for leaked IBAN/Tax-ID/HRB PII or validates XML invoice fixtures and DORA vendor LEIs in CI.
-3. **n8n Community Node & Workflow Template** (`integrations/n8n-node-iotpay/`): Ready-to-use n8n node + supplier onboarding workflow (`EU Sanctions + DORA LEI`).
-4. **Embeddable § 14a EnWG Grid-Fee Calculator** (`integrations/enwg14a-widget/enwg14a-widget.js`): Zero-ads `<iotpay-enwg14a-widget>` web component (`https://iotpay.eu/widgets/enwg14a.js`).
+Need **cryptographically signed Ed25519 W3C Verifiable Credentials (`did:web:iotpay.eu`)**, EU-hosted zero-retention endpoints, or the extended EU compliance suite (**EN 16931 / XRechnung**, **EU FSF & UN Sanctions Screening**, **GDPR PII Redaction**, **German § 14a EnWG Grid Preview**)?
+
+- Hosted MCP endpoint: `https://iotpay.eu/mcp`
+- Interactive Playground: `https://iotpay.eu/`
+- Workflow integrations (Paperless-ngx, n8n, GitHub Action) are included under `integrations/`.
 
 ---
 
-## Glama MCP Directory & Online Testing
+## Disclaimer & License
 
-Discover and inspect our MCP connectors on the [Glama MCP Server Directory](https://glama.ai/mcp/servers):
-- Browse all available tools, input schemas, and uptime metrics.
-- Test endpoints directly online via [MCP Inspector](https://glama.ai/mcp/inspector) or on [iotpay.eu/playground](https://iotpay.eu/playground).
+Released under the [MIT License](LICENSE). Provided **AS IS, WITHOUT WARRANTY OF ANY KIND** as a non-binding technical register & syntax check — not a BaFin/ESA audit or MDR Notified Body conformity assessment.

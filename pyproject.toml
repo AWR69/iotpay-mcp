@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iotpay-mcp-server"
+version = "1.0.0"
+description = "Open-Core EU Regulatory Compliance MCP Server: Live GLEIF DORA ICT/LEI validation and EU Commission DG SANTE EUDAMED Actor SRN & UDI-DI verification."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "iotpay.eu", email = "contact@iotpay.eu"}]
+dependencies = [
+    "mcp>=1.2.0,<2.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+iotpay-mcp-server = "iotpay_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
