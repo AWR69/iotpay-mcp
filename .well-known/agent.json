@@ -442,6 +442,87 @@
         "a2aRest": "https://iotpay.eu/v1/dora/validate",
         "did": "https://iotpay.eu/.well-known/did.json"
       }
+    },
+    {
+      "name": "EU Business Partner & Sanctions Compliance Bridge (GADS v0.9 Flagship)",
+      "namespace": "eu.iotpay/compliance-verify",
+      "wave": "wave-1-flagship",
+      "status": "pre-gmbh-free-preview",
+      "acceptsTraffic": true,
+      "affiliateLinksIncluded": false,
+      "activationGate": "Pre-GmbH § 521 BGB Free Preview (GADS Stage 1 Flagship MVP)",
+      "version": "0.9.7-gads",
+      "description": "1-Call European Civic-Bridge verifying EU FSF/UN financial sanctions, live EU VIES VAT ID validity, live GLEIF Level-1/2 LEI Golden Copy & parent chains, and EU/DE VAT Reverse-Charge (§ 13b UStG) / EN 16931 XRechnung rules. Returns RFC 8785 JCS + Ed25519 signed GADS Envelope v0.9 plus W3C Verifiable Credential.",
+      "capabilities": {
+        "streaming": false,
+        "verifiableCredentials": true,
+        "zeroDataRetention": true,
+        "gadsProtocolVersion": "0.9",
+        "gadsPreflightResolve": true,
+        "rfc8785JcsSignature": true
+      },
+      "pricing": {
+        "model": "hybrid-b2b-saas-and-payg",
+        "status": "pre-gmbh-shadow-pass",
+        "standardFee": "0.00",
+        "plannedPostGmbhPaygFee": "0.015",
+        "plannedB2bTiersEur": {
+          "starter": { "monthlyEur": 99, "includedChecks": 10000 },
+          "pro": { "monthlyEur": 390, "includedChecks": 50000 },
+          "enterprise": { "monthlyEur": 1490, "includedChecks": 250000 }
+        },
+        "currency": "EUR",
+        "legalPattern": "CLEAR-PAT-2"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_name": {
+            "type": "string",
+            "description": "Legal entity or supplier name to screen and cross-verify."
+          },
+          "country_code": {
+            "type": "string",
+            "default": "DE",
+            "description": "ISO 3166-1 alpha-2 country code of the counterparty."
+          },
+          "vat_id": {
+            "type": "string",
+            "description": "Optional EU VAT ID (USt-IdNr., e.g. 'DE143593636') for live EU VIES verification."
+          },
+          "lei_code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{18}[0-9]{2}$",
+            "description": "Optional 20-character ISO 17442 LEI for live GLEIF Level-1/2 verification."
+          },
+          "buyer_country_code": {
+            "type": "string",
+            "default": "DE",
+            "description": "ISO 3166-1 alpha-2 country code of the buyer for Reverse Charge & EN 16931 rules."
+          },
+          "include_parent_chain": {
+            "type": "boolean",
+            "default": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["fetch", "resolve"],
+            "default": "fetch"
+          },
+          "max_accepted_fee_eur": {
+            "type": "number",
+            "description": "Ignored in Pre-GmbH free preview (0.00 EUR); planned post-GmbH PAYG 0.015 EUR."
+          }
+        },
+        "required": ["entity_name"]
+      },
+      "endpoints": {
+        "mcp": "https://iotpay.eu/mcp/compliance-verify",
+        "a2aRest": "https://iotpay.eu/v1/compliance/verify",
+        "gadsResolve": "https://iotpay.eu/v1/compliance/resolve",
+        "openApiSpec": "https://iotpay.eu/specs/compliance-verify.openapi.json",
+        "did": "https://iotpay.eu/.well-known/did.json"
+      }
     }
   ]
 }

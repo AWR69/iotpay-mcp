@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 NICHE_ENDPOINTS = {
+    "compliance-verify": "https://iotpay.eu/mcp/compliance-verify",
     "en16931": "https://iotpay.eu/mcp",
     "en16931-validator": "https://iotpay.eu/mcp",
     "sanctions-kyb": "https://iotpay.eu/mcp/sanctions-kyb",

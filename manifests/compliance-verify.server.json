@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "eu.iotpay/compliance-verify",
+  "title": "EU Business Partner & Sanctions Compliance Bridge (GADS v0.9)",
+  "description": "1-Call EU Civic-Bridge: EU FSF/UN Sanctions, Live VIES VAT, GLEIF LEI & EU/DE VAT in GADS v0.9.",
+  "version": "0.9.7",
+  "websiteUrl": "https://iotpay.eu",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://iotpay.eu/mcp/compliance-verify"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "iotpay.eu Technical Sandbox (Pre-GmbH Flagship Civic-Bridge Preview)",
+      "lifecycle_stage": "pre-gmbh-free-preview",
+      "accepts_traffic": true,
+      "affiliate_links": false,
+      "gads_protocol_version": "0.9",
+      "gads_origin_type": "bridged_official",
+      "openapi_spec": "https://iotpay.eu/specs/compliance-verify.openapi.json",
+      "envelope_schema": "https://iotpay.eu/specs/gads-envelope-v0.9.schema.json",
+      "documentation": "https://iotpay.eu/.well-known/agent.json",
+      "keywords": [
+        "gads",
+        "civic-bridge",
+        "eu-vies",
+        "gleif-lei",
+        "eu-sanctions",
+        "kyb",
+        "reverse-charge",
+        "xrechnung",
+        "rfc8785",
+        "verifiable-credentials"
+      ]
+    }
+  },
+  "repository": {
+    "url": "https://github.com/AWR69/iotpay-mcp",
+    "source": "github"
+  }
+}

@@ -62,11 +62,14 @@ iotpay-mcp-server
 
 ---
 
-## Hosted EU Cloud Edition (`iotpay.eu`)
+## Hosted EU Cloud Edition & Open GADS v0.9 Specification (`iotpay.eu`)
 
-Need **cryptographically signed Ed25519 W3C Verifiable Credentials (`did:web:iotpay.eu`)**, EU-hosted zero-retention endpoints, or the extended EU compliance suite (**EN 16931 / XRechnung**, **EU FSF & UN Sanctions Screening**, **GDPR PII Redaction**, **German § 14a EnWG Grid Preview**)?
+Need **cryptographically signed RFC 8785 (JCS) + Ed25519 GADS Envelopes & W3C Verifiable Credentials (`did:web:iotpay.eu`)**, EU-hosted zero-retention endpoints, or the flagship **EU Business Partner & Sanctions Compliance Bridge (`eu.iotpay/compliance-verify`)** (combining **EU FSF & UN Sanctions**, **Live EU Commission VIES VAT**, **Live GLEIF LEI Level-1/2**, and **EU/DE Reverse-Charge & EN 16931 / XRechnung** rules in a single call)?
 
-- Hosted MCP endpoint: `https://iotpay.eu/mcp`
+- Flagship GADS v0.9 Civic-Bridge MCP endpoint: `https://iotpay.eu/mcp/compliance-verify`
+- REST FETCH & Pre-Flight RESOLVE (`< 50 ms` QuoteOffer): `POST https://iotpay.eu/v1/compliance/verify` & `POST https://iotpay.eu/v1/compliance/resolve`
+- Open Specifications (MIT): [`specs/compliance-verify.openapi.json`](specs/compliance-verify.openapi.json) & [`specs/gads-envelope-v0.9.schema.json`](specs/gads-envelope-v0.9.schema.json)
+- Extended EU Compliance Suite: **EN 16931 / XRechnung** (`https://iotpay.eu/mcp`), **EU FSF & UN Sanctions**, **GDPR PII Redaction**, **German § 14a EnWG Grid Preview**
 - Interactive Playground: `https://iotpay.eu/`
 - Workflow integrations (Paperless-ngx, n8n, GitHub Action) are included under `integrations/`.
 

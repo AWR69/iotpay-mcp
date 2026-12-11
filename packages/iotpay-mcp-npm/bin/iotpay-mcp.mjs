@@ -7,6 +7,7 @@
 import readline from "node:readline";
 
 const NICHE_ENDPOINTS = {
+  "compliance-verify": "https://iotpay.eu/mcp/compliance-verify",
   "en16931": "https://iotpay.eu/mcp",
   "en16931-validator": "https://iotpay.eu/mcp",
   "sanctions-kyb": "https://iotpay.eu/mcp/sanctions-kyb",
@@ -26,7 +27,7 @@ function parseArgs(argv) {
       url = argv[++i].trim();
     } else if (argv[i] === "--help" || argv[i] === "-h") {
       process.stderr.write(
-        "Usage: iotpay-mcp [--niche en16931|sanctions-kyb|privacy-pii-shield|de-grid-oracle|eudamed-udi-verify|dora-ict-oracle] [--url https://iotpay.eu/mcp]\n"
+        "Usage: iotpay-mcp [--niche compliance-verify|en16931|sanctions-kyb|privacy-pii-shield|de-grid-oracle|eudamed-udi-verify|dora-ict-oracle] [--url https://iotpay.eu/mcp]\n"
       );
       process.exit(0);
     }

@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iotpay.eu/specs/gads-envelope-v0.9.schema.json",
+  "title": "GADS AgentDataResponse Envelope v0.9 (iotpay.eu Reference Implementation)",
+  "description": "Machine-readable Global Agent Data Service (GADS) v0.9 response envelope with RFC 8785 JCS canonicalization, Ed25519 signature, ProvenanceObject, RightsObject, untrusted_data_boundary content-tainting, and HATEOAS affordances. Licensed under MIT / Apache-2.0.",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "request_id",
+    "mode",
+    "status",
+    "execution_meta",
+    "records",
+    "affordances",
+    "billing_receipt",
+    "provenance_registry",
+    "rights_registry"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "0.9"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Unique trace identifier for this GADS request/response pair."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["resolve", "fetch"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "partial", "conflict_escalated", "degraded_fallback", "error"]
+    },
+    "execution_meta": {
+      "type": "object",
+      "required": ["service_identifier", "latency_ms", "region", "zero_data_retention", "conflict_resolution_status", "generated_at"],
+      "properties": {
+        "service_identifier": { "type": "string" },
+        "latency_ms": { "type": "number", "minimum": 0 },
+        "region": { "type": "string" },
+        "zero_data_retention": { "type": "boolean", "const": true },
+        "query_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "conflict_resolution_status": {
+          "type": "string",
+          "enum": ["unanimous", "resolved_by_authority", "resolved_by_recency", "resolved_by_quorum", "unresolved_conflict"]
+        },
+        "independent_lineage_groups_checked": { "type": "integer", "minimum": 0 },
+        "estimated_response_tokens": { "type": "integer", "minimum": 0 },
+        "generated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DataRecord" }
+    },
+    "affordances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rel", "method", "href"],
+        "properties": {
+          "rel": { "type": "string" },
+          "method": { "type": "string", "enum": ["GET", "POST"] },
+          "href": { "type": "string" },
+          "estimated_tokens": { "type": "integer", "minimum": 0 },
+          "estimated_cost_eur": { "type": "number", "minimum": 0 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "billing_receipt": {
+      "type": "object",
+      "required": ["billing_mode", "legal_pattern", "amount_eur", "currency", "vat_treatment"],
+      "properties": {
+        "billing_mode": { "type": "string" },
+        "legal_pattern": { "type": "string", "enum": ["PRE_GMBH_FREE_PREVIEW", "CLEAR-PAT-2", "CLEAR-PAT-1"] },
+        "amount_eur": { "type": "number", "minimum": 0 },
+        "planned_list_price_eur": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "const": "EUR" },
+        "vat_treatment": { "type": "string" },
+        "settlement_status": { "type": "string" },
+        "sla_escrow_eligible": { "type": "boolean" }
+      }
+    },
+    "provenance_registry": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/ProvenanceObject" }
+    },
+    "rights_registry": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/RightsObject" }
+    },
+    "verifiable_credential": {
+      "type": "object",
+      "description": "Backward-compatible W3C Verifiable Credential (Ed25519Signature2020) bound to the RFC 8785 JCS content hash."
+    }
+  },
+  "$defs": {
+    "DataRecord": {
+      "type": "object",
+      "required": ["record_id", "domain", "structured_data", "source_excerpt", "provenance_ref", "rights_ref"],
+      "properties": {
+        "record_id": { "type": "string" },
+        "domain": { "type": "string" },
+        "structured_data": {
+          "type": "object",
+          "description": "Strictly typed, ISO-normalized deterministic facts (UTC, ISO-3166, ISO-4217, ISO-17442)."
+        },
+        "source_excerpt": {
+          "type": "object",
+          "required": ["untrusted_data_boundary", "language", "text", "safety_scan_score"],
+          "properties": {
+            "untrusted_data_boundary": { "type": "boolean", "const": true },
+            "language": { "type": "string" },
+            "text": { "type": "string" },
+            "safety_scan_score": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "provenance_ref": { "type": "string" },
+        "rights_ref": { "type": "string" }
+      }
+    },
+    "ProvenanceObject": {
+      "type": "object",
+      "required": ["publisher", "integrity", "temporal", "citation", "lineage"],
+      "properties": {
+        "publisher": {
+          "type": "object",
+          "required": ["did", "name", "trust_tier", "authority_scope"],
+          "properties": {
+            "did": { "type": "string" },
+            "name": { "type": "string" },
+            "trust_tier": { "type": "string", "enum": ["tier_1_authoritative", "tier_2_curated", "tier_3_community", "tier_0_unverified"] },
+            "authority_scope": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "required": ["canonicalization", "content_hash", "signature_alg", "signature", "signed_by_key_id"],
+          "properties": {
+            "canonicalization": { "type": "string", "const": "RFC8785-JCS" },
+            "content_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+            "signature_alg": { "type": "string", "const": "Ed25519" },
+            "signature": { "type": "string" },
+            "signed_by_key_id": { "type": "string" },
+            "key_rotation_policy": { "type": "string" },
+            "operational_key_valid_until": { "type": "string", "format": "date-time" }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "required": ["asserted_at", "last_verified_at", "valid_until", "volatility_class"],
+          "properties": {
+            "asserted_at": { "type": "string", "format": "date-time" },
+            "last_verified_at": { "type": "string", "format": "date-time" },
+            "valid_until": { "type": "string", "format": "date-time" },
+            "volatility_class": { "type": "string", "enum": ["realtime", "hourly", "daily", "regulatory_periodic"] }
+          }
+        },
+        "citation": {
+          "type": "object",
+          "required": ["canonical_url", "anchor_type", "anchor_selector"],
+          "properties": {
+            "canonical_url": { "type": "string" },
+            "anchor_type": { "type": "string" },
+            "anchor_selector": { "type": "string" }
+          }
+        },
+        "lineage": {
+          "type": "object",
+          "required": ["origin_type", "independent_lineage_group", "transformations"],
+          "properties": {
+            "origin_type": { "type": "string", "enum": ["native_official", "bridged_official", "curated_secondary"] },
+            "independent_lineage_group": { "type": "string" },
+            "upstream_sources": { "type": "array", "items": { "type": "string" } },
+            "transformations": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "RightsObject": {
+      "type": "object",
+      "required": ["permissions", "obligations", "retention", "compliance", "pricing_terms"],
+      "properties": {
+        "permissions": {
+          "type": "object",
+          "required": ["inference_realtime", "ephemeral_rag_context", "persistent_caching", "derived_metrics_allowed", "commercial_redistribution", "model_training"],
+          "properties": {
+            "inference_realtime": { "type": "boolean" },
+            "ephemeral_rag_context": { "type": "boolean" },
+            "persistent_caching": { "type": "boolean" },
+            "derived_metrics_allowed": { "type": "boolean" },
+            "commercial_redistribution": { "type": "boolean" },
+            "model_training": { "type": "boolean" }
+          }
+        },
+        "obligations": {
+          "type": "object",
+          "required": ["attribution_required", "citation_link_mandatory", "preserve_original_excerpt_on_quote", "propagate_rights_downstream"],
+          "properties": {
+            "attribution_required": { "type": "boolean" },
+            "citation_link_mandatory": { "type": "boolean" },
+            "preserve_original_excerpt_on_quote": { "type": "boolean" },
+            "propagate_rights_downstream": { "type": "boolean" }
+          }
+        },
+        "retention": {
+          "type": "object",
+          "required": ["max_cache_ttl_seconds", "purge_after_task_completion"],
+          "properties": {
+            "max_cache_ttl_seconds": { "type": "integer", "minimum": 0 },
+            "purge_after_task_completion": { "type": "boolean" }
+          }
+        },
+        "compliance": {
+          "type": "object",
+          "required": ["contains_pii", "applicable_regimes", "geo_restrictions_exclude", "automated_decision_restricted"],
+          "properties": {
+            "contains_pii": { "type": "boolean" },
+            "applicable_regimes": { "type": "array", "items": { "type": "string" } },
+            "geo_restrictions_exclude": { "type": "array", "items": { "type": "string" } },
+            "automated_decision_restricted": { "type": "boolean" }
+          }
+        },
+        "pricing_terms": {
+          "type": "object",
+          "required": ["billing_model", "unit_price_micro_eur", "resale_royalty_bps"],
+          "properties": {
+            "billing_model": { "type": "string" },
+            "unit_price_micro_eur": { "type": "integer", "minimum": 0 },
+            "planned_post_gmbh_micro_eur": { "type": "integer", "minimum": 0 },
+            "resale_royalty_bps": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

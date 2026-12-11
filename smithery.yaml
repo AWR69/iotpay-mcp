@@ -7,6 +7,7 @@ startCommand:
         type: string
         default: en16931
         enum:
+          - compliance-verify
           - en16931
           - sanctions-kyb
           - privacy-pii-shield
