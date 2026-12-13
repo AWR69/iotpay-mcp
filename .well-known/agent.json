@@ -41,7 +41,7 @@
       "wave": "wave-1-active",
       "acceptsTraffic": true,
       "version": "0.9.0-sandbox",
-      "description": "Real-time deterministic sanctions, embargo, and PEP screening against consolidated EU Financial Sanctions Files (FSF), UN lists, and OpenSanctions. Issues Ed25519 Non-Hit VCs.",
+      "description": "Real-time deterministic sanctions and embargo screening against 4 official free primary government lists: EU Financial Sanctions Files (EU FSF), UN Security Council (UN SC), US Treasury OFAC SDN, and UK OFSI/FCDO. Daily Precision/Recall benchmark at /status. Issues Ed25519 Non-Hit VCs.",
       "capabilities": {
         "streaming": false,
         "verifiableCredentials": true,
