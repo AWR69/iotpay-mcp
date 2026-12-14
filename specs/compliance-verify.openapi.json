@@ -155,6 +155,26 @@
             "default": "fetch",
             "description": "GADS protocol mode: 'resolve' returns a <50ms pre-flight QuoteOffer without upstream calls; 'fetch' executes live multi-source verification."
           },
+          "profile": {
+            "type": "string",
+            "enum": ["standard", "dora_roi"],
+            "default": "standard",
+            "description": "Optional compliance profile: 'standard' (default) or 'dora_roi' to append DORA Art. 28/31 & EBA ITS Annex III ICT RoI assessment."
+          },
+          "ict_service_code": {
+            "type": "string",
+            "default": "S01",
+            "description": "EBA ITS (EU) 2024/2956 Annex III ICT service taxonomy code (S01-S19) when profile='dora_roi'."
+          },
+          "euid": {
+            "type": "string",
+            "description": "Optional European Unique Identifier (EUID) checked when profile='dora_roi'."
+          },
+          "supports_critical_function": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the ICT provider supports a critical/important function (used when profile='dora_roi')."
+          },
           "max_accepted_fee_eur": {
             "type": "number",
             "minimum": 0,

@@ -1,8 +1,8 @@
 {
   "organization": "iotpay.eu",
   "did": "did:web:iotpay.eu",
-  "version": "0.9.0-wave1-sandbox",
-  "description": "iotpay.eu Deterministic B2B Validation & Compliance Oracle (Wave 1 Active: EN 16931 E-Invoice Audit, EU Sanctions/KYB Screening, GDPR PII Redaction Shield. Wave 2 Reserved Canonical Namespaces: EU VIES/GLEIF/Insolvency KYB, TARIC/CBAM Carbon Border, BNetzA SMARD/\u00a714a EnWG Grid Fee).",
+  "version": "0.9.8-core-compliance",
+  "description": "iotpay.eu — EU Business Compliance Infrastructure (Zone A Core Suite: Business Verification & Sanctions Bridge incl. DORA RoI profile, KoSIT EN 16931 / XRechnung 3.0.2 / ZUGFeRD 2.3 E-Invoice Compliance, GDPR AI Privacy Shield [Beta], and unified RFC 8785 JCS + Ed25519 Evidence Layer). Non-core experimental prototypes are decoupled under /labs (Zone B).",
   "capabilities": {
     "streaming": false,
     "verifiableCredentials": true,
@@ -23,6 +23,8 @@
     {
       "name": "EU EN-16931 & XRechnung Deterministic Validator",
       "namespace": "eu.iotpay/en16931-validator",
+      "portfolioZone": "zone-a-core",
+      "productBrand": "iotpay Invoice",
       "wave": "wave-1-active",
       "acceptsTraffic": true,
       "version": "0.9.8-sandbox",
@@ -50,6 +52,8 @@
     {
       "name": "EU Financial Sanctions (FSF) & KYB Clearance Oracle",
       "namespace": "eu.iotpay/sanctions-kyb",
+      "portfolioZone": "zone-a-core",
+      "productBrand": "iotpay Verify (Direct Sanctions Endpoint)",
       "wave": "wave-1-active",
       "acceptsTraffic": true,
       "version": "0.9.8-sandbox",
@@ -76,6 +80,8 @@
     {
       "name": "GDPR PII Shield & EU AI Act Anonymization Gate",
       "namespace": "eu.iotpay/privacy-pii-shield",
+      "portfolioZone": "zone-a-core",
+      "productBrand": "iotpay Privacy [Beta]",
       "wave": "wave-1-active",
       "acceptsTraffic": true,
       "version": "0.9.0-sandbox",
@@ -102,6 +108,8 @@
     {
       "name": "EU VIES, GLEIF LEI & German Insolvency KYB Triangulation Oracle",
       "namespace": "eu.iotpay/de-kyb-verify",
+      "portfolioZone": "zone-b-labs-decoupled",
+      "labsPath": "https://iotpay.eu/labs",
       "wave": "wave-2-reserved",
       "status": "reserved-pre-incorporation",
       "acceptsTraffic": false,
@@ -164,6 +172,8 @@
     {
       "name": "EU TARIC Customs Tariff & CBAM Carbon Border Adjustment Oracle",
       "namespace": "eu.iotpay/customs-cbam",
+      "portfolioZone": "zone-b-labs-decoupled",
+      "labsPath": "https://iotpay.eu/labs",
       "wave": "wave-2-reserved",
       "status": "reserved-pre-incorporation",
       "acceptsTraffic": false,
@@ -223,6 +233,8 @@
     {
       "name": "German BNetzA SMARD & \u00a7 14a EnWG Grid Fee Preview Oracle",
       "namespace": "eu.iotpay/de-grid-oracle",
+      "portfolioZone": "zone-b-labs-decoupled",
+      "labsPath": "https://iotpay.eu/labs",
       "wave": "wave-2-preview",
       "status": "pre-gmbh-free-preview",
       "acceptsTraffic": true,
@@ -332,6 +344,8 @@
     {
       "name": "EUDAMED MDR/IVDR Device & UDI Oracle",
       "namespace": "eu.iotpay/eudamed-udi-verify",
+      "portfolioZone": "zone-b-labs-decoupled",
+      "labsPath": "https://iotpay.eu/labs",
       "wave": "wave-2-preview",
       "status": "pre-gmbh-free-preview",
       "acceptsTraffic": true,
@@ -397,6 +411,8 @@
     {
       "name": "DORA ICT Register & CTPP Oracle",
       "namespace": "eu.iotpay/dora-ict-oracle",
+      "portfolioZone": "zone-a-profile-consolidated",
+      "consolidatedInto": "eu.iotpay/compliance-verify (profile='dora_roi')",
       "wave": "wave-2-preview",
       "status": "pre-gmbh-free-preview",
       "acceptsTraffic": true,
@@ -460,6 +476,8 @@
     {
       "name": "EU Business Partner & Sanctions Compliance Bridge (GADS v0.9 Flagship)",
       "namespace": "eu.iotpay/compliance-verify",
+      "portfolioZone": "zone-a-core",
+      "productBrand": "iotpay Verify",
       "wave": "wave-1-flagship",
       "status": "pre-gmbh-free-preview",
       "acceptsTraffic": true,
@@ -522,6 +540,26 @@
             "type": "string",
             "enum": ["fetch", "resolve"],
             "default": "fetch"
+          },
+          "profile": {
+            "type": "string",
+            "enum": ["standard", "dora_roi"],
+            "default": "standard",
+            "description": "Use 'dora_roi' to include DORA Art. 28/31 & EBA ITS Annex III ICT provider RoI attributes and ESA CTPP screening."
+          },
+          "ict_service_code": {
+            "type": "string",
+            "default": "S01",
+            "description": "Optional EBA ITS Annex III ICT service code (S01-S19) when profile='dora_roi'."
+          },
+          "euid": {
+            "type": "string",
+            "description": "Optional EUID syntax verification when profile='dora_roi'."
+          },
+          "supports_critical_function": {
+            "type": "boolean",
+            "default": true,
+            "description": "Optional DORA Art. 28 critical/important function flag when profile='dora_roi'."
           },
           "max_accepted_fee_eur": {
             "type": "number",
