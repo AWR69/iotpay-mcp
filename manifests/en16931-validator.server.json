@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "eu.iotpay/en16931-validator",
-  "title": "EU EN-16931 & XRechnung Deterministic Validator",
-  "description": "Official KoSIT EN 16931 & XRechnung XML validator issuing signed Ed25519 VCs. Zero retention.",
-  "version": "0.9.6",
+  "title": "EU EN-16931, XRechnung 3.0.2 & ZUGFeRD Validator",
+  "description": "Official KoSIT v1.6.3 EN 16931/XRechnung/ZUGFeRD PDF validator; RFC 8785 JCS + Ed25519 VCs.",
+  "version": "0.9.8",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {
@@ -16,13 +16,14 @@
       "publisher": "iotpay.eu Validation Oracle (Sandbox)",
       "documentation": "https://iotpay.eu/.well-known/agent.json",
       "keywords": [
+        "e-invoice",
         "en16931",
         "xrechnung",
         "zugferd",
-        "e-invoice",
+        "factur-x",
         "kosit",
-        "verifiable-credentials",
-        "x402"
+        "rfc8785",
+        "ap2"
       ]
     }
   },

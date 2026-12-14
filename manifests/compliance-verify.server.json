@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "eu.iotpay/compliance-verify",
   "title": "EU Business Partner & Sanctions Compliance Bridge (GADS v0.9)",
-  "description": "1-Call EU Civic-Bridge: EU FSF/UN Sanctions, Live VIES VAT, GLEIF LEI & EU/DE VAT in GADS v0.9.",
-  "version": "0.9.7",
+  "description": "1-Call EU Bridge: EU/UN/OFAC/OFSI Sanctions, Live VIES VAT, GLEIF LEI & VAT rules (RFC 8785).",
+  "version": "0.9.8",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {

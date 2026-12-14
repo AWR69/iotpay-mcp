@@ -64,12 +64,13 @@ iotpay-mcp-server
 
 ## Hosted EU Cloud Edition & Open GADS v0.9 Specification (`iotpay.eu`)
 
-Need **cryptographically signed RFC 8785 (JCS) + Ed25519 GADS Envelopes & W3C Verifiable Credentials (`did:web:iotpay.eu`)**, EU-hosted zero-retention endpoints, or the flagship **EU Business Partner & Sanctions Compliance Bridge (`eu.iotpay/compliance-verify`)** (combining **EU FSF & UN Sanctions**, **Live EU Commission VIES VAT**, **Live GLEIF LEI Level-1/2**, and **EU/DE Reverse-Charge & EN 16931 / XRechnung** rules in a single call)?
+Need **cryptographically signed RFC 8785 (JCS) + Ed25519 GADS Envelopes & W3C Verifiable Credentials (`did:web:iotpay.eu`)** across all core endpoints, zero-retention EU RAM execution (`europe-west3` Frankfurt, DE; custom-domain TLS edge ingress via `europe-west4` forwarding over Google's EU backbone), or the flagship **EU Business Partner & Sanctions Compliance Bridge (`eu.iotpay/compliance-verify`)** (combining **4 official free primary sanctions lists: EU FSF, UN SC, US OFAC SDN, UK OFSI**, **Live EU Commission VIES VAT**, **Live GLEIF LEI Level-1/2**, and **EU/DE Reverse-Charge & EN 16931 / XRechnung** rules in a single call)?
 
 - Flagship GADS v0.9 Civic-Bridge MCP endpoint: `https://iotpay.eu/mcp/compliance-verify`
 - REST FETCH & Pre-Flight RESOLVE (`< 50 ms` QuoteOffer): `POST https://iotpay.eu/v1/compliance/verify` & `POST https://iotpay.eu/v1/compliance/resolve`
 - Open Specifications (MIT): [`specs/compliance-verify.openapi.json`](specs/compliance-verify.openapi.json) & [`specs/gads-envelope-v0.9.schema.json`](specs/gads-envelope-v0.9.schema.json)
-- Extended EU Compliance Suite: **EN 16931 / XRechnung** (`https://iotpay.eu/mcp`), **EU FSF & UN Sanctions**, **GDPR PII Redaction**, **German § 14a EnWG Grid Preview**
+- Extended EU Compliance Suite: **EN 16931 / XRechnung 3.0.2 & ZUGFeRD 2.3 PDF/A-3** via official **KoSIT Validator v1.6.3** (`https://iotpay.eu/mcp`, `POST /v1/validate`), **EU FSF / UN SC / US OFAC SDN / UK OFSI Sanctions**, **GDPR PII Redaction**, **German § 14a EnWG Grid Preview**
+- Public Live Status, Hosting Truth & Daily Precision/Recall Benchmark: `https://iotpay.eu/status` (`https://iotpay.eu/status.json`)
 - Interactive Playground: `https://iotpay.eu/`
 - Workflow integrations (Paperless-ngx, n8n, GitHub Action) are included under `integrations/`.
 
