@@ -3,7 +3,7 @@
   "name": "eu.iotpay/en16931-validator",
   "title": "EU EN-16931, XRechnung 3.0.2 & ZUGFeRD Validator",
   "description": "Official KoSIT v1.6.3 EN 16931/XRechnung/ZUGFeRD PDF validator; RFC 8785 JCS + Ed25519 VCs.",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {

@@ -3,7 +3,7 @@
   "name": "eu.iotpay/compliance-verify",
   "title": "EU Business Partner & Sanctions Compliance Bridge (GADS v0.9)",
   "description": "1-Call EU Bridge: EU/UN/OFAC/OFSI Sanctions, Live VIES VAT, GLEIF LEI & VAT rules (RFC 8785).",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {

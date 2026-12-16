@@ -3,7 +3,7 @@
   "name": "eu.iotpay/sanctions-kyb",
   "title": "EU FSF, UN SC, US OFAC SDN & UK OFSI Sanctions Oracle",
   "description": "Deterministic EU FSF, UN SC, US OFAC SDN & UK OFSI sanctions screening issuing Ed25519 Non-Hit VCs.",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {

@@ -12,9 +12,6 @@ NICHE_ENDPOINTS = {
     "en16931-validator": "https://iotpay.eu/mcp",
     "sanctions-kyb": "https://iotpay.eu/mcp/sanctions-kyb",
     "privacy-pii-shield": "https://iotpay.eu/mcp/privacy-pii-shield",
-    "de-grid-oracle": "https://iotpay.eu/mcp/de-grid-oracle",
-    "eudamed-udi-verify": "https://iotpay.eu/mcp/eudamed-udi-verify",
-    "dora-ict-oracle": "https://iotpay.eu/mcp/dora-ict-oracle",
 }
 
 
@@ -28,7 +25,7 @@ def forward_jsonrpc_line(line: str, target_url: str, session_id: str) -> tuple[s
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json, text/event-stream",
-        "User-Agent": "iotpay-mcp-py/0.9.5",
+        "User-Agent": "iotpay-mcp-py/1.0.0",
     }
     if session_id:
         headers["Mcp-Session-Id"] = session_id

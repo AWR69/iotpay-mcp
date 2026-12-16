@@ -12,9 +12,6 @@ const NICHE_ENDPOINTS = {
   "en16931-validator": "https://iotpay.eu/mcp",
   "sanctions-kyb": "https://iotpay.eu/mcp/sanctions-kyb",
   "privacy-pii-shield": "https://iotpay.eu/mcp/privacy-pii-shield",
-  "de-grid-oracle": "https://iotpay.eu/mcp/de-grid-oracle",
-  "eudamed-udi-verify": "https://iotpay.eu/mcp/eudamed-udi-verify",
-  "dora-ict-oracle": "https://iotpay.eu/mcp/dora-ict-oracle",
 };
 
 function parseArgs(argv) {
@@ -27,7 +24,7 @@ function parseArgs(argv) {
       url = argv[++i].trim();
     } else if (argv[i] === "--help" || argv[i] === "-h") {
       process.stderr.write(
-        "Usage: iotpay-mcp [--niche compliance-verify|en16931|sanctions-kyb|privacy-pii-shield|de-grid-oracle|eudamed-udi-verify|dora-ict-oracle] [--url https://iotpay.eu/mcp]\n"
+        "Usage: iotpay-mcp [--niche compliance-verify|en16931|sanctions-kyb|privacy-pii-shield] [--url https://iotpay.eu/mcp/compliance-verify]\n"
       );
       process.exit(0);
     }
@@ -50,7 +47,7 @@ rl.on("line", async (line) => {
     const headers = {
       "Content-Type": "application/json",
       "Accept": "application/json, text/event-stream",
-      "User-Agent": "iotpay-mcp-npm/0.9.5",
+      "User-Agent": "iotpay-mcp-npm/1.0.0",
     };
     if (sessionId) headers["Mcp-Session-Id"] = sessionId;
 

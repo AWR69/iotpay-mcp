@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "eu.iotpay/privacy-pii-shield",
   "title": "GDPR PII Shield & EU AI Act Anonymization Gate",
-  "description": "Zero-retention GDPR PII redaction gate (IBAN, Tax-ID, HRB, Names) with signed Ed25519 VC.",
-  "version": "0.9.6",
+  "description": "Zero-retention GDPR PII redaction gate [Alpha] (IBAN, VAT, Tax-ID, HRB) with RFC 8785 Ed25519 VC.",
+  "version": "1.0.0",
   "websiteUrl": "https://iotpay.eu",
   "remotes": [
     {
@@ -17,13 +17,11 @@
       "documentation": "https://iotpay.eu/.well-known/agent.json",
       "keywords": [
         "gdpr",
-        "dsgvo",
         "pii-redaction",
+        "zero-retention",
         "eu-ai-act",
-        "presidio",
-        "anonymization",
-        "verifiable-credentials",
-        "x402"
+        "rfc8785",
+        "ed25519"
       ]
     }
   },
